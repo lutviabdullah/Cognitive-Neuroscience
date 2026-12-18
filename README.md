@@ -1,4 +1,4 @@
-# Predictive Coding & Mismatch Negativity (MMN) 🧠🎧
+# Predictive Cognitive & Neuroscience for Mismatch Negativity (MMN) 🧠🎧
 
 A simple **Cognitive Neuroscience** project in R to explore how the brain reacts to surprises using the **Auditory Oddball Paradigm**, **Mismatch Negativity (MMN)**, and **Linear Mixed-Effects Models (LMM)**.
 
