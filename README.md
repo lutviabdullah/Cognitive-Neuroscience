@@ -31,8 +31,8 @@ $$
 
 ```text
 Cognitive-Neuroscience/
-├── data.R                          # Simulates 25 subjects × 200 trials (305,000 rows)
-├── analyze_mmn.R                   # Baseline correction, Grand-Average ERP, paired t-tests
+├── 01_generate_data.R                          # Simulates 25 subjects × 200 trials (305,000 rows)
+├── 02_analyze_mmn.R                   # Baseline correction, Grand-Average ERP, paired t-tests
 ├── 03_lmm_mmn.R                    # Linear Mixed-Effects Models (lme4 & lmerTest)
 ├── data/
 │   └── oddball_predictive_coding.csv
@@ -109,8 +109,8 @@ Want to try it on your own laptop? Just check off the steps as you go:
   ```
 - [ ] **3. Run the 3 scripts in order**
   ```bash
-  Rscript data.R          # generates oddball_predictive_coding.csv
-  Rscript analyze_mmn.R   # ERP averaging, t-tests & plots 1-3
+  Rscript 01_generate_data.R          # generates oddball_predictive_coding.csv
+  Rscript 02_analyze_mmn.R   # ERP averaging, t-tests & plots 1-3
   Rscript 03_lmm_mmn.R    # LMM, diagnostics & plots 4-5
   ```
 

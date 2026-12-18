@@ -1,7 +1,26 @@
+# macOS
 .DS_Store
+._*
+.AppleDouble
+
+# Editor
 .vscode/
+
+# R artifacts
 .Rhistory
 .RData
 .Ruserdata
 .Rproj.user/
+*.Rproj
+Rplots.pdf
+.Renviron
+
+# Stray legacy folder
 output/
+
+# Generated & raw EEG data (regenerate via 01_generate_data.R)
+data/oddball_predictive_coding.csv
+data/erpcore_raw/
+data/*.set
+data/*.fdt
+.Rapp.history
