@@ -2,6 +2,8 @@
 
 A simple **Cognitive Neuroscience** project in R to explore how the brain reacts to surprises using the **Auditory Oddball Paradigm**, **Mismatch Negativity (MMN)**, and **Linear Mixed-Effects Models (LMM)**.
 
+For a guided, interactive introduction to cognitive science, neuroscience, and the MMN demo, open [`index.html`](index.html) in a browser. It works as a standalone page and needs no extra packages.
+
 [The Idea](#-the-idea) • [Files](#-project-files) • [Visuals](#-visual-gallery) • [Run It](#-quick-start) • [Mini Quiz](#-quick-brain-quiz)
 
 ---

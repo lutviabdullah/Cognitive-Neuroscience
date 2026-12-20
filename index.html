@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8f2">
+    <meta name="description" content="A friendly, interactive introduction to cognitive science, neuroscience, and the brain's response to surprising sounds.">
+    <link rel="icon" href="data:,">
+    <title>Little Brain Lab | Cognitive Science & Neuroscience</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #302d45;
+        --muted: #716d83;
+        --paper: #fffaf6;
+        --white: #fff;
+        --lilac: #eee8ff;
+        --pink: #ffe2e7;
+        --peach: #ffe7d6;
+        --mint: #dcf4e9;
+        --blue: #dfeeff;
+        --purple: #7658bd;
+        --coral: #e87983;
+        --line: #eee8e4;
+        --shadow: 0 18px 55px rgb(68 47 80 / 9%);
+        font-family: ui-rounded, "Avenir Next", Avenir, system-ui, sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 92% 8%, rgb(238 232 255 / 70%), transparent 26rem),
+          radial-gradient(ellipse at 3% 29%, rgb(255 226 231 / 48%), transparent 25rem),
+          var(--paper);
+        line-height: 1.65;
+      }
+      a { color: inherit; }
+      button { font: inherit; }
+      button:focus-visible, a:focus-visible, summary:focus-visible {
+        outline: 3px solid #987ae0;
+        outline-offset: 4px;
+      }
+      .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-block: 20px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 850;
+        text-decoration: none;
+        letter-spacing: -.03em;
+      }
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--lilac);
+        font-size: 21px;
+      }
+      .navlinks { display: flex; flex-wrap: wrap; gap: 22px; }
+      .navlinks a {
+        color: var(--muted);
+        font-size: .9rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .navlinks a:hover { color: var(--purple); }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.12fr .88fr;
+        align-items: center;
+        gap: 52px;
+        min-height: 490px;
+        padding-block: 54px 72px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border: 1px solid #eee6fa;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 78%);
+        color: var(--purple);
+        font-size: .78rem;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 {
+        max-width: 650px;
+        margin: 19px 0 15px;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        letter-spacing: -.075em;
+        line-height: .99;
+      }
+      h1 .highlight { color: var(--purple); }
+      .hero-copy {
+        max-width: 580px;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 10px 18px;
+        border: 1px solid transparent;
+        border-radius: 15px;
+        background: var(--purple);
+        box-shadow: 0 8px 18px rgb(118 88 189 / 20%);
+        color: white;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+      .button:hover { transform: translateY(-2px); box-shadow: 0 11px 22px rgb(118 88 189 / 25%); }
+      .button.secondary {
+        border-color: var(--line);
+        background: var(--white);
+        box-shadow: none;
+        color: var(--ink);
+      }
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 340px;
+        place-items: center;
+      }
+      .brain-card {
+        position: relative;
+        display: grid;
+        width: min(100%, 390px);
+        min-height: 325px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 90%);
+        border-radius: 38px;
+        background: linear-gradient(145deg, #f3edff, #ffe9e8 60%, #fff1dc);
+        box-shadow: var(--shadow);
+      }
+      .brain-card::before, .brain-card::after {
+        position: absolute;
+        width: 160px;
+        aspect-ratio: 1;
+        border: 1px solid rgb(118 88 189 / 13%);
+        border-radius: 50%;
+        content: "";
+      }
+      .brain-card::after { width: 220px; }
+      .brain-emoji {
+        z-index: 1;
+        font-size: clamp(6rem, 12vw, 8.5rem);
+        filter: drop-shadow(0 10px 14px rgb(118 88 189 / 14%));
+        animation: bob 4s ease-in-out infinite;
+      }
+      .orbit {
+        position: absolute;
+        z-index: 2;
+        display: grid;
+        width: 48px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgb(255 255 255 / 85%);
+        border-radius: 17px;
+        background: rgb(255 255 255 / 88%);
+        box-shadow: 0 8px 20px rgb(68 47 80 / 10%);
+        font-size: 1.35rem;
+      }
+      .orbit.one { top: 45px; left: 47px; transform: rotate(-9deg); }
+      .orbit.two { top: 75px; right: 42px; transform: rotate(9deg); }
+      .orbit.three { right: 65px; bottom: 38px; transform: rotate(-7deg); }
+      .orbit.four { bottom: 48px; left: 46px; transform: rotate(8deg); }
+      .float-note {
+        position: absolute;
+        z-index: 3;
+        right: -12px;
+        bottom: 27px;
+        padding: 11px 15px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: white;
+        box-shadow: var(--shadow);
+        color: var(--muted);
+        font-size: .82rem;
+        font-weight: 750;
+        transform: rotate(3deg);
+      }
+      @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+
+      section { padding-block: 72px; scroll-margin-top: 24px; }
+      .section-heading { max-width: 670px; margin-bottom: 30px; }
+      .kicker {
+        margin-bottom: 9px;
+        color: var(--coral);
+        font-size: .78rem;
+        font-weight: 850;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      h2 {
+        margin-bottom: 10px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        letter-spacing: -.06em;
+        line-height: 1.1;
+      }
+      .section-heading > p, .subtle { color: var(--muted); }
+      .lens-layout {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+      .lens-tabs { display: grid; align-content: start; gap: 10px; }
+      .lens-tab {
+        padding: 15px 17px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: white;
+        color: var(--muted);
+        cursor: pointer;
+        font-weight: 800;
+        text-align: left;
+        transition: .18s ease;
+      }
+      .lens-tab:hover { transform: translateX(3px); }
+      .lens-tab[aria-selected="true"] {
+        border-color: #d9cef6;
+        background: var(--lilac);
+        color: var(--purple);
+      }
+      .lens-panel {
+        min-height: 255px;
+        padding: clamp(22px, 4vw, 36px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: white;
+        box-shadow: 0 12px 35px rgb(68 47 80 / 5%);
+      }
+      .lens-panel h3 { margin-bottom: 10px; font-size: 1.45rem; letter-spacing: -.03em; }
+      .lens-panel p { color: var(--muted); }
+      .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .tag {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #f7f4fb;
+        color: #665a7f;
+        font-size: .8rem;
+        font-weight: 750;
+      }
+      .bridge-note {
+        margin-top: 20px;
+        padding: 14px 16px;
+        border-left: 3px solid #d5c6f7;
+        border-radius: 0 12px 12px 0;
+        background: #faf8ff;
+        color: #625a73;
+        font-size: .91rem;
+      }
+
+      .lab {
+        overflow: hidden;
+        border: 1px solid #eee6f6;
+        border-radius: 30px;
+        background: linear-gradient(130deg, #f3edff, #fff5f0 70%, #f6fbf7);
+      }
+      .lab-inner { padding: clamp(24px, 5vw, 48px); }
+      .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
+      .sound-buttons { display: grid; gap: 10px; margin-top: 21px; }
+      .sound-button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid rgb(225 217 238 / 90%);
+        border-radius: 16px;
+        background: rgb(255 255 255 / 82%);
+        color: var(--ink);
+        cursor: pointer;
+        text-align: left;
+        transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      }
+      .sound-button:hover { transform: translateY(-2px); border-color: #c9b8ee; }
+      .sound-button[aria-pressed="true"] { border-color: #ab94df; background: white; }
+      .sound-button .sound-icon { font-size: 1.4rem; }
+      .sound-button strong { display: block; font-size: .93rem; }
+      .sound-button small { display: block; color: var(--muted); }
+      .response-card {
+        min-height: 280px;
+        padding: 24px;
+        border: 1px solid rgb(255 255 255 / 90%);
+        border-radius: 24px;
+        background: rgb(255 255 255 / 82%);
+        text-align: center;
+      }
+      .response-brain { margin: 7px 0 4px; font-size: 3.5rem; transition: transform .22s ease; }
+      .response-brain.ping { transform: scale(1.13) rotate(7deg); }
+      .response-card h3 { margin-bottom: 5px; font-size: 1.2rem; }
+      .response-card p { margin-bottom: 14px; color: var(--muted); font-size: .91rem; }
+      .surprise-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: .79rem;
+        font-weight: 750;
+      }
+      .meter {
+        height: 11px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #eeeaf4;
+      }
+      .meter-fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #bba8ec, #e87983);
+        transition: width .45s cubic-bezier(.2, .8, .2, 1);
+      }
+      .disclaimer { margin: 18px 0 0; color: var(--muted); font-size: .8rem; }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        counter-reset: step;
+      }
+      .step-card {
+        position: relative;
+        min-height: 190px;
+        padding: 23px;
+        border: 1px solid var(--line);
+        border-radius: 21px;
+        background: white;
+        counter-increment: step;
+      }
+      .step-card::before {
+        display: grid;
+        width: 37px;
+        aspect-ratio: 1;
+        margin-bottom: 19px;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--lilac);
+        color: var(--purple);
+        content: counter(step, decimal-leading-zero);
+        font-size: .8rem;
+        font-weight: 900;
+      }
+      .step-card:nth-child(2)::before { background: var(--pink); color: #b75a6b; }
+      .step-card:nth-child(3)::before { background: var(--mint); color: #397b63; }
+      .step-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+      .step-card p { margin: 0; color: var(--muted); font-size: .91rem; }
+      .file-link { color: var(--purple); font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .visuals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+      .visual-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 15px 17px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: white;
+        color: var(--ink);
+        font-size: .89rem;
+        font-weight: 750;
+        text-decoration: none;
+      }
+      .visual-link:hover { border-color: #c9b8ee; color: var(--purple); }
+
+      .quiz {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: center;
+        padding: clamp(22px, 4vw, 34px);
+        border: 1px solid #f1e2ce;
+        border-radius: 24px;
+        background: #fff4e5;
+      }
+      .quiz h3 { margin-bottom: 4px; font-size: 1.2rem; }
+      .quiz p { margin-bottom: 0; color: #746b66; }
+      .quiz-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+      .quiz-options button {
+        padding: 9px 13px;
+        border: 1px solid #ead8c1;
+        border-radius: 12px;
+        background: white;
+        color: var(--ink);
+        cursor: pointer;
+        font-weight: 750;
+      }
+      .quiz-options button:hover { border-color: #d3b797; }
+      .quiz-feedback {
+        grid-column: 1 / -1;
+        min-height: 1.5em;
+        color: #65566e;
+        font-size: .91rem;
+        font-weight: 750;
+      }
+
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 27px 38px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .85rem;
+      }
+      .footer a { color: var(--purple); font-weight: 750; text-decoration: none; }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      @media (max-width: 760px) {
+        .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+        .hero-art { min-height: 300px; }
+        .brain-card { min-height: 290px; }
+        .float-note { right: 0; }
+        .lens-layout, .lab-grid { grid-template-columns: 1fr; }
+        .lens-tabs { grid-template-columns: repeat(3, 1fr); }
+        .lens-tab { padding: 11px; text-align: center; }
+        .steps { grid-template-columns: 1fr; }
+        .step-card { min-height: 0; }
+        .quiz { grid-template-columns: 1fr; }
+        .quiz-options { justify-content: flex-start; }
+      }
+      @media (max-width: 500px) {
+        .shell { width: min(100% - 28px, 1120px); }
+        .topbar { align-items: flex-start; }
+        .navlinks { justify-content: flex-end; gap: 8px 13px; }
+        .navlinks a { font-size: .78rem; }
+        .brand { font-size: .9rem; }
+        .brand-mark { width: 34px; }
+        section { padding-block: 54px; }
+        .visuals { grid-template-columns: 1fr; }
+        .lens-tab { font-size: .78rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#" aria-label="Little Brain Lab home">
+        <span class="brand-mark" aria-hidden="true">🧠</span>
+        <span>little brain lab</span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#big-picture">Big picture</a>
+        <a href="#try-it">Try it</a>
+        <a href="#project">The project</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div>
+          <span class="eyebrow"><span aria-hidden="true">✦</span> A tiny tour of the thinking brain</span>
+          <h1 id="hero-title">Curious minds.<br><span class="highlight">Busy brains.</span></h1>
+          <p class="hero-copy">
+            Cognitive science asks how we think, learn, and make sense of the world.
+            Neuroscience peeks at the brain and nervous system behind it all. Here’s
+            a friendly little map—and a hands-on demo of one surprising sound.
+          </p>
+          <div class="actions">
+            <a class="button" href="#big-picture">Explore the big picture <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#try-it">Meet the MMN <span aria-hidden="true">♫</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A playful brain surrounded by science symbols">
+          <div class="brain-card">
+            <span class="orbit one" aria-hidden="true">💭</span>
+            <span class="orbit two" aria-hidden="true">✨</span>
+            <span class="orbit three" aria-hidden="true">🎧</span>
+            <span class="orbit four" aria-hidden="true">🔎</span>
+            <span class="brain-emoji" aria-hidden="true">🧠</span>
+          </div>
+          <div class="float-note">wonder is good brain fuel ✿</div>
+        </div>
+      </section>
+
+      <section class="shell" id="big-picture" aria-labelledby="big-picture-title">
+        <div class="section-heading">
+          <p class="kicker">Two fields, one very curious question</p>
+          <h2 id="big-picture-title">How does a mind meet a brain?</h2>
+          <p>Pick a lens to see what each field studies—and how they fit together.</p>
+        </div>
+        <div class="lens-layout">
+          <div class="lens-tabs" role="tablist" aria-label="Choose a science lens">
+            <button class="lens-tab" id="tab-cogsci" type="button" role="tab" aria-selected="true" aria-controls="lens-panel" tabindex="0" data-lens="cogsci">💡 Cognitive science</button>
+            <button class="lens-tab" id="tab-neuro" type="button" role="tab" aria-selected="false" aria-controls="lens-panel" tabindex="-1" data-lens="neuro">🧠 Neuroscience</button>
+            <button class="lens-tab" id="tab-bridge" type="button" role="tab" aria-selected="false" aria-controls="lens-panel" tabindex="-1" data-lens="bridge">🌉 The bridge</button>
+          </div>
+          <div class="lens-panel" id="lens-panel" role="tabpanel" aria-labelledby="tab-cogsci" tabindex="0" aria-live="polite">
+            <h3 id="lens-title">The mind: what are we doing?</h3>
+            <p id="lens-copy">Cognitive science studies abilities like attention, memory, language, perception, and decision-making. It brings together ideas and methods from several fields to understand how intelligent behavior works.</p>
+            <div class="tag-row" id="lens-tags" aria-label="Related disciplines">
+              <span class="tag">psychology</span><span class="tag">linguistics</span><span class="tag">AI & computation</span><span class="tag">philosophy</span>
+            </div>
+            <div class="bridge-note" id="lens-note">Think of it as asking what the mind can do, and building careful experiments or models to explain how.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell" id="try-it" aria-labelledby="try-it-title">
+        <div class="lab">
+          <div class="lab-inner">
+            <div class="section-heading">
+              <p class="kicker">A pocket-sized experiment</p>
+              <h2 id="try-it-title">Can your brain spot a pattern?</h2>
+              <p>Your brain learns what’s usual. Tap a sound to see its probability and how surprising it is in this simulated oddball sequence.</p>
+            </div>
+            <div class="lab-grid">
+              <div>
+                <div class="sound-buttons" role="group" aria-label="Choose a sound condition">
+                  <button class="sound-button" type="button" data-condition="standard" aria-pressed="true">
+                    <span class="sound-icon" aria-hidden="true">🟢</span>
+                    <span><strong>“beep” — standard</strong><small>the familiar one · 80% likely</small></span>
+                  </button>
+                  <button class="sound-button" type="button" data-condition="small" aria-pressed="false">
+                    <span class="sound-icon" aria-hidden="true">🟡</span>
+                    <span><strong>“boop” — small deviant</strong><small>a little change · 15% likely</small></span>
+                  </button>
+                  <button class="sound-button" type="button" data-condition="large" aria-pressed="false">
+                    <span class="sound-icon" aria-hidden="true">🔴</span>
+                    <span><strong>“BEEP!” — large deviant</strong><small>a big change · 5% likely</small></span>
+                  </button>
+                </div>
+              </div>
+              <div class="response-card" aria-live="polite">
+                <div class="response-brain" id="response-brain" aria-hidden="true">🧠</div>
+                <h3 id="response-title">“Yep, I expected that.”</h3>
+                <p id="response-copy">A familiar sound carries little surprise.</p>
+                <div class="surprise-label"><span>Surprisal</span><span id="surprise-value">0.32 bits</span></div>
+                <div class="meter" role="meter" aria-label="Illustrative surprisal" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0.32" id="surprise-meter">
+                  <div class="meter-fill" id="surprise-fill"></div>
+                </div>
+              </div>
+            </div>
+            <p class="disclaimer">This is a teaching illustration, not a live EEG recording. Surprisal is calculated as <strong>−log₂(probability)</strong>; in the real project, MMN is measured from EEG after the sound.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell" id="project" aria-labelledby="project-title">
+        <div class="section-heading">
+          <p class="kicker">From question to evidence</p>
+          <h2 id="project-title">Inside this little brain project</h2>
+          <p>The repository explores predictive coding with a simulated auditory oddball experiment: a repeated sound sets up an expectation, then a rare deviant gives the brain something new to notice.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <h3>Make a tiny EEG world</h3>
+            <p>Simulate trials for 25 participants, with familiar and rare sounds and a little variation between people.</p>
+            <a class="file-link" href="01_generate_data.R">Peek at data generation →</a>
+          </article>
+          <article class="step-card">
+            <h3>Find the MMN shape</h3>
+            <p>Baseline-correct the signals, compare deviant with standard, and inspect the 130–220 ms window.</p>
+            <a class="file-link" href="02_analyze_mmn.R">Explore the analysis →</a>
+          </article>
+          <article class="step-card">
+            <h3>Keep people in the model</h3>
+            <p>Use linear mixed-effects models to account for repeated trials and individual differences.</p>
+            <a class="file-link" href="03_lmm_mmn.R">See the mixed model →</a>
+          </article>
+        </div>
+        <div class="visuals" aria-label="Generated project plots">
+          <a class="visual-link" href="outputs/01_erp_waveforms.png">📈 ERP waveforms <span aria-hidden="true">↗</span></a>
+          <a class="visual-link" href="outputs/02_difference_wave.png">⚡ Difference wave (MMN) <span aria-hidden="true">↗</span></a>
+          <a class="visual-link" href="outputs/03_surprisal_regression.png">✨ Surprisal & response <span aria-hidden="true">↗</span></a>
+          <a class="visual-link" href="outputs/04_lmm_subject_slopes.png">👥 Individual model slopes <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="disclaimer">The data in this repository are simulated for learning and demonstration, not recordings from real participants.</p>
+      </section>
+
+      <section class="shell" aria-labelledby="quiz-title">
+        <div class="section-heading">
+          <p class="kicker">One last brain snack</p>
+          <h2 id="quiz-title">Tiny quiz, big science energy</h2>
+        </div>
+        <div class="quiz">
+          <div>
+            <h3>Why do researchers use a mixed-effects model for repeated trials?</h3>
+            <p>Pick your best answer. No grades, just good questions.</p>
+          </div>
+          <div class="quiz-options" role="group" aria-label="Quiz answers">
+            <button type="button" data-answer="wrong">It makes every person identical</button>
+            <button type="button" data-answer="right">It can model differences between people</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <span>Made for curious minds, with a little extra sparkle ✿</span>
+      <a href="README.md">Project guide & run instructions →</a>
+    </footer>
+
+    <script>
+      const lensContent = {
+        cogsci: {
+          title: "The mind: what are we doing?",
+          copy: "Cognitive science studies abilities like attention, memory, language, perception, and decision-making. It brings together ideas and methods from several fields to understand how intelligent behavior works.",
+          tags: ["psychology", "linguistics", "AI & computation", "philosophy"],
+          note: "Think of it as asking what the mind can do, and building careful experiments or models to explain how."
+        },
+        neuro: {
+          title: "The nervous system: how does it work?",
+          copy: "Neuroscience studies the nervous system at many scales—from cells and electrical signals to brain networks and behavior. Different tools help researchers connect biological activity with what a person perceives or does.",
+          tags: ["neurons", "EEG & brain signals", "brain networks", "behavior"],
+          note: "EEG measures tiny voltage changes at the scalp. It has excellent timing, but by itself it does not tell us exactly where a signal came from."
+        },
+        bridge: {
+          title: "The bridge: connect a question to a signal",
+          copy: "Cognitive neuroscience combines questions about the mind with evidence about the brain. In this project, the question is how the brain responds when a sound breaks a learned pattern.",
+          tags: ["prediction", "auditory perception", "MMN", "mixed-effects models"],
+          note: "A brain signal can support a theory, but it is not the whole explanation. Good science connects careful experiments, measurements, and interpretation."
+        }
+      };
+
+      const lensTabs = [...document.querySelectorAll(".lens-tab")];
+      const lensPanel = document.querySelector("#lens-panel");
+      const lensTitle = document.querySelector("#lens-title");
+      const lensCopy = document.querySelector("#lens-copy");
+      const lensTags = document.querySelector("#lens-tags");
+      const lensNote = document.querySelector("#lens-note");
+
+      function selectLens(tab, moveFocus = false) {
+        lensTabs.forEach((item) => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", String(selected));
+          item.tabIndex = selected ? 0 : -1;
+        });
+        const content = lensContent[tab.dataset.lens];
+        lensPanel.setAttribute("aria-labelledby", tab.id);
+        lensTitle.textContent = content.title;
+        lensCopy.textContent = content.copy;
+        lensTags.replaceChildren(...content.tags.map((label) => {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = label;
+          return tag;
+        }));
+        lensNote.textContent = content.note;
+        if (moveFocus) tab.focus();
+      }
+
+      lensTabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectLens(tab));
+        tab.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const nextIndex = event.key === "Home" ? 0
+            : event.key === "End" ? lensTabs.length - 1
+            : (index + (event.key === "ArrowRight" ? 1 : -1) + lensTabs.length) % lensTabs.length;
+          selectLens(lensTabs[nextIndex], true);
+        });
+      });
+
+      const conditions = {
+        standard: { probability: 0.80, title: "“Yep, I expected that.”", copy: "A familiar sound carries little surprise." },
+        small: { probability: 0.15, title: "“Oh, a little change!”", copy: "A less common sound brings more surprise." },
+        large: { probability: 0.05, title: "“Whoa, that was different!”", copy: "A rare sound carries the most surprise here." }
+      };
+      const conditionButtons = [...document.querySelectorAll(".sound-button")];
+      const responseTitle = document.querySelector("#response-title");
+      const responseCopy = document.querySelector("#response-copy");
+      const surpriseValue = document.querySelector("#surprise-value");
+      const surpriseMeter = document.querySelector("#surprise-meter");
+      const surpriseFill = document.querySelector("#surprise-fill");
+      const responseBrain = document.querySelector("#response-brain");
+
+      function showCondition(button) {
+        conditionButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        const condition = conditions[button.dataset.condition];
+        const surprisal = -Math.log2(condition.probability);
+        responseTitle.textContent = condition.title;
+        responseCopy.textContent = condition.copy;
+        surpriseValue.textContent = `${surprisal.toFixed(2)} bits`;
+        surpriseMeter.setAttribute("aria-valuenow", surprisal.toFixed(2));
+        surpriseFill.style.width = `${Math.min(surprisal / 5, 1) * 100}%`;
+        responseBrain.classList.remove("ping");
+        requestAnimationFrame(() => responseBrain.classList.add("ping"));
+        window.setTimeout(() => responseBrain.classList.remove("ping"), 260);
+      }
+
+      conditionButtons.forEach((button) => button.addEventListener("click", () => showCondition(button)));
+
+      const quizFeedback = document.querySelector("#quiz-feedback");
+      document.querySelectorAll(".quiz-options button").forEach((button) => {
+        button.addEventListener("click", () => {
+          quizFeedback.textContent = button.dataset.answer === "right"
+            ? "Exactly! Repeated trials from one person are related, and people can have different baselines or responses."
+            : "Not quite. The useful idea is to account for repeated measurements and variation between people—try the other answer!";
+        });
+      });
+
+      showCondition(conditionButtons[0]);
+    </script>
+  </body>
+</html>
