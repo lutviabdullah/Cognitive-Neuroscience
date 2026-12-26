@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- 🌸 Soft Pastel Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FADADD,50:E6E0F8,100:D4ECFC&height=210&section=header&text=Cognitive%20Neuroscience&fontSize=42&fontColor=4A4458&fontAlignY=38&desc=MMN%20%26%20Predictive%20Coding%20Pipeline%20%E2%9C%A8&descAlignY=58&descSize=17&animation=fadeIn" width="100%" alt="Cognitive Neuroscience pastel header banner" />
+<img src="./assets/header.svg" width="100%" alt="Cognitive Neuroscience pastel header banner" />
 
 <!-- 🎀 Pastel Status & Stack Badges -->
 <p>
@@ -172,4 +172,4 @@ cognitive-neuroscience/
 </div>
 
 <!-- 🌸 Soft Pastel Wave Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:D8F3E5,50:E6E0F8,100:FADADD&height=110&section=footer" width="100%" alt="Pastel wave footer" />
+<img src="./assets/footer.svg" width="100%" alt="Pastel wave footer" />
