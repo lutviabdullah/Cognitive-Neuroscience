@@ -1,15 +1,16 @@
 <div align="center">
 
-<!-- 🌸 Soft Pastel Wave Header -->
-<img src="./assets/header.svg" width="100%" alt="Cognitive Neuroscience pastel header banner" />
+<!-- 🌸 Single-File Header (no external banner host required) -->
+<h1>🧠 Cognitive Neuroscience</h1>
+<p><strong><sub>🌸 MMN &amp; Predictive Coding Pipeline · Reproducible R &amp; Python Workflow ✨</sub></strong></p>
 
-<!-- 🎀 Pastel Status & Stack Badges -->
+<!-- 🎀 Pastel Single-Row Badges -->
 <p>
-  <img src="https://img.shields.io/badge/R-Pipeline-E6E0F8?style=for-the-badge&logo=r&logoColor=5E548E&labelColor=F5F2FC" alt="R Pipeline" />
-  <img src="https://img.shields.io/badge/Python-Companion-D4ECFC?style=for-the-badge&logo=python&logoColor=3D6B8C&labelColor=EEF7FE" alt="Python Companion" />
-  <img src="https://img.shields.io/badge/Model-LMM%20(lme4)-FADADD?style=for-the-badge&labelColor=FFF0F2" alt="LMM lme4" />
-  <img src="https://img.shields.io/badge/Paradigm-Auditory%20MMN-D8F3E5?style=for-the-badge&labelColor=EFFAF4" alt="Auditory MMN" />
-  <img src="https://img.shields.io/badge/Status-Reproducible-FFF2CC?style=for-the-badge&labelColor=FFF9E6" alt="Reproducible" />
+  <img src="https://img.shields.io/badge/R-Pipeline-E6E0F8?style=flat-square&logo=r&logoColor=5E548E&labelColor=F5F2FC" alt="R Pipeline" />
+  <img src="https://img.shields.io/badge/Python-Companion-D4ECFC?style=flat-square&logo=python&logoColor=3D6B8C&labelColor=EEF7FE" alt="Python Companion" />
+  <img src="https://img.shields.io/badge/Model-LMM%20(lme4)-FADADD?style=flat-square&labelColor=FFF0F2" alt="LMM lme4" />
+  <img src="https://img.shields.io/badge/Paradigm-Auditory%20MMN-D8F3E5?style=flat-square&labelColor=EFFAF4" alt="Auditory MMN" />
+  <img src="https://img.shields.io/badge/Status-Reproducible-FFF2CC?style=flat-square&labelColor=FFF9E6" alt="Reproducible" />
 </p>
 
 <!-- 🫧 Quick Navigation -->
@@ -24,7 +25,7 @@
 
 <br/>
 
-<img src="./lmm_neuroscience_analysis.png" width="88%" alt="Summary visual of linear mixed-effects MMN predictive coding analysis" />
+<img src="./lmm_neuroscience_analysis.png" width="90%" alt="Summary visual of linear mixed-effects MMN predictive coding analysis" />
 <br/>
 <sub><em>End-to-end linear mixed-effects summary for simulated auditory Mismatch Negativity (MMN) responses</em></sub>
 
@@ -47,14 +48,14 @@ When the brain expects one sound and hears another, it registers the mismatch au
 The master runner (`run_all.R`) executes every R stage sequentially, passing simulated ERP trials cleanly into modeling and reporting artifacts.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"lineColor": "#9E8FB2", "fontFamily": "Inter, Plus Jakarta Sans, sans-serif"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"lineColor": "#C3B5D6", "primaryTextColor": "#4A4458", "fontFamily": "Inter, Plus Jakarta Sans, sans-serif"}}}%%
 flowchart LR
     R["🎀 run_all.R<br/>Master Runner"] --> S1["🎧 01_generate_data.R<br/>Simulated Oddball ERP"]
-    S1 --> S2["🌊 02_analyze_mmn.R<br/>Baseline & Difference Wave"]
+    S1 --> S2["🌊 02_analyze_mmn.R<br/>Baseline + Difference Wave"]
     S2 --> S3["📐 03_lmm_mmn.R<br/>LMM Surprisal Modeling"]
-    S2 --> P1["🌸 Waveform & MMN Plots<br/>01–02 PNGs"]
-    S3 --> P2["💜 Surprisal, Slopes & Diagnostics<br/>03–05 PNGs"]
-    S3 --> C1["🫧 Result Tables & Env<br/>2 CSVs + session_info.txt"]
+    S2 --> P1["🌸 Waveform + MMN Plots<br/>01–02 PNGs"]
+    S3 --> P2["💜 Surprisal, Slopes + Diagnostics<br/>03–05 PNGs"]
+    S3 --> C1["🫧 Result Tables + Env<br/>2 CSVs + session_info.txt"]
 
     style R fill:#FFF2CC,stroke:#E6C875,stroke-width:2px,color:#4A4458
     style S1 fill:#FADADD,stroke:#E8A8B3,stroke-width:2px,color:#4A4458
@@ -100,8 +101,8 @@ Click any pastel drawer below to inspect the generated ERP waveforms, regression
 Clone the repository and run the full R pipeline from one command:
 
 ```bash
-git clone [https://github.com/lutviabdullah/cognitive-neuroscience.git](https://github.com/lutviabdullah/cognitive-neuroscience.git)
-cd cognitive-neuroscience
+git clone [https://github.com/lutviabdullah/Cognitive-Neuroscience.git](https://github.com/lutviabdullah/Cognitive-Neuroscience.git)
+cd Cognitive-Neuroscience
 ```
 
 ```r
@@ -123,33 +124,31 @@ Check `outputs/session_info.txt` for the exact R version and loaded package snap
 ## 📁 Repository Map
 
 <details>
-<summary><strong>🪄 Expand full directory tree (24 entries)</strong></summary>
+<summary><strong>🪄 Expand full directory tree</strong></summary>
 
 ```text
-cognitive-neuroscience/
+Cognitive-Neuroscience/
 ├── .gitattributes
 ├── .gitignore
 ├── README.md
-├── run_all.R                                   # Single-command master runner
-├── 01_generate_data.R                          # Simulated oddball ERP generation
-├── 02_analyze_mmn.R                            # Baseline correction & ERP plots
-├── 03_lmm_mmn.R                                # Linear Mixed-Effects Modeling (lme4)
-├── cogneuro.py                                 # Companion Python analysis script
-├── cogsci.ipynb                                # Placeholder notebook (currently empty)
-├── index.html                                  # Standalone web documentation view
+├── run_all.R                                       # Single-command master runner
+├── 01_generate_data.R                              # Simulated oddball ERP generation
+├── 02_analyze_mmn.R                                # Baseline correction & ERP plots
+├── 03_lmm_mmn.R                                    # Linear Mixed-Effects Modeling (lme4)
+├── cogneuro.py                                     # Companion Python analysis script
+├── cogsci.ipynb                                    # Placeholder notebook (empty in archive)
+├── index.html                                      # Standalone web documentation view
 ├── Cognitive_Neuroscience_MMN_Predictive_Deck.pdf  # Presentation slide deck
-├── lmm_neuroscience_analysis.png               # Hero summary visualization
-├── data/
-│   └── .gitkeep                                # Placeholder for generated data files
+├── lmm_neuroscience_analysis.png                   # Hero summary visualization
 └── outputs/
-    ├── 01_erp_waveforms.png                    # ERP waveform comparison
-    ├── 02_difference_wave.png                  # MMN difference wave
-    ├── 03_surprisal_regression.png             # Surprisal vs. amplitude fit
-    ├── 04_lmm_subject_slopes.png               # Individual subject slopes
-    ├── 05_lmm_diagnostics.png                  # Residual & model diagnostics
-    ├── lmm_fixed_effects.csv                   # Exported fixed-effect estimates
-    ├── lmm_subject_estimates.csv               # Exported subject-level estimates
-    └── session_info.txt                        # Reproducibility environment snapshot
+    ├── 01_erp_waveforms.png                        # ERP waveform comparison
+    ├── 02_difference_wave.png                      # MMN difference wave
+    ├── 03_surprisal_regression.png                 # Surprisal vs. amplitude fit
+    ├── 04_lmm_subject_slopes.png                   # Individual subject slopes
+    ├── 05_lmm_diagnostics.png                      # Residual & model diagnostics
+    ├── lmm_fixed_effects.csv                       # Exported fixed-effect estimates
+    ├── lmm_subject_estimates.csv                   # Exported subject-level estimates
+    └── session_info.txt                            # Reproducibility environment snapshot
 ```
 
 </details>
@@ -167,9 +166,8 @@ cognitive-neuroscience/
 
 <br/>
 
+<p align="center">✧ ─── ⋆⋅🌱⋅⋆ ─── ✧</p>
+
 <div align="center">
   <sub><strong>Built with care by Lutvi Abdullah</strong> · Where computational neuroscience meets reproducible data storytelling 🌱</sub>
 </div>
-
-<!-- 🌸 Soft Pastel Wave Footer -->
-<img src="./assets/footer.svg" width="100%" alt="Pastel wave footer" />
