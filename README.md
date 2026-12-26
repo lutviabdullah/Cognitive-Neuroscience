@@ -1,151 +1,175 @@
-# Predictive Cognitive & Neuroscience for Mismatch Negativity (MMN) 🧠🎧
+<div align="center">
 
-A simple **Cognitive Neuroscience** project in R to explore how the brain reacts to surprises using the **Auditory Oddball Paradigm**, **Mismatch Negativity (MMN)**, and **Linear Mixed-Effects Models (LMM)**.
+<!-- 🌸 Soft Pastel Wave Header -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FADADD,50:E6E0F8,100:D4ECFC&height=210&section=header&text=Cognitive%20Neuroscience&fontSize=42&fontColor=4A4458&fontAlignY=38&desc=MMN%20%26%20Predictive%20Coding%20Pipeline%20%E2%9C%A8&descAlignY=58&descSize=17&animation=fadeIn" width="100%" alt="Cognitive Neuroscience pastel header banner" />
 
-For a guided, interactive introduction to cognitive science, neuroscience, and the MMN demo, open [`index.html`](index.html) in a browser. It works as a standalone page and needs no extra packages.
+<!-- 🎀 Pastel Status & Stack Badges -->
+<p>
+  <img src="https://img.shields.io/badge/R-Pipeline-E6E0F8?style=for-the-badge&logo=r&logoColor=5E548E&labelColor=F5F2FC" alt="R Pipeline" />
+  <img src="https://img.shields.io/badge/Python-Companion-D4ECFC?style=for-the-badge&logo=python&logoColor=3D6B8C&labelColor=EEF7FE" alt="Python Companion" />
+  <img src="https://img.shields.io/badge/Model-LMM%20(lme4)-FADADD?style=for-the-badge&labelColor=FFF0F2" alt="LMM lme4" />
+  <img src="https://img.shields.io/badge/Paradigm-Auditory%20MMN-D8F3E5?style=for-the-badge&labelColor=EFFAF4" alt="Auditory MMN" />
+  <img src="https://img.shields.io/badge/Status-Reproducible-FFF2CC?style=for-the-badge&labelColor=FFF9E6" alt="Reproducible" />
+</p>
 
-[The Idea](#-the-idea) • [Files](#-project-files) • [Visuals](#-visual-gallery) • [Run It](#-quick-start) • [Mini Quiz](#-quick-brain-quiz)
+<!-- 🫧 Quick Navigation -->
+<p>
+  <a href="#-overview">Overview</a> &nbsp;·&nbsp;
+  <a href="#-pipeline-flow">Pipeline</a> &nbsp;·&nbsp;
+  <a href="#-visual-gallery">Gallery</a> &nbsp;·&nbsp;
+  <a href="#-quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#-repository-map">Structure</a> &nbsp;·&nbsp;
+  <a href="#-companion-materials">Deck &amp; Web</a>
+</p>
 
----
+<br/>
 
-## 💡 The Idea
+<img src="./lmm_neuroscience_analysis.png" width="88%" alt="Summary visual of linear mixed-effects MMN predictive coding analysis" />
+<br/>
+<sub><em>End-to-end linear mixed-effects summary for simulated auditory Mismatch Negativity (MMN) responses</em></sub>
 
-Your brain doesn't just wait around for sounds—it constantly tries to **predict** what comes next. In **Predictive Coding**:
-1. Your brain makes a **prediction** about the next sound (*beep... beep... beep...*).
-2. When it matches, brain activity stays pretty chill.
-3. When a surprise sound happens (*...BOOP!*), a **prediction error** pops up! On EEG, we spot this as a negative dip called **Mismatch Negativity (MMN)** around `130–220 ms` after the sound.
+</div>
 
-We measure how "surprising" a sound is using **Shannon Surprisal**:
+<p align="center">✧ ─── ⋆⋅🌸⋅⋆ ─── ✧</p>
 
-$$
-I(x) = -\log_2 P(x)
-$$
+## 🧠 Overview
 
-| Condition | Probability $P(x)$ | Surprisal (bits) | What the Brain Thinks |
-| :--- | :---: | :---: | :--- |
-| 🟢 `Standard` | `0.80` (80%) | `0.322` | *"Yep, expected that."* |
-| 🟡 `Deviant_Small` | `0.15` (15%) | `2.737` | *"Wait, was that a little different?"* |
-| 🔴 `Deviant_Large` | `0.05` (5%) | `4.322` | *"Whoa, didn't see that coming!"* |
+When the brain expects one sound and hears another, it registers the mismatch automatically—often before conscious attention catches up. This repository bridges computational neuroscience with reproducible statistical engineering by modeling **Mismatch Negativity (MMN)** under a predictive coding framework, turning a simulated auditory oddball paradigm into a structured, single-command workflow (3 staged R scripts; 5 output figures; 2 CSV result tables; 1 slide deck and web view).
 
----
+- **Signal Generation & Processing:** `01_generate_data.R` synthesizes the auditory oddball ERP dataset, and `02_analyze_mmn.R` applies baseline correction before generating both waveform plots (`01_erp_waveforms.png`) and the standard-versus-deviant difference wave (`02_difference_wave.png`).
+- **Hierarchical Modeling:** To test whether grand averages mask subject-level variation, `03_lmm_mmn.R` fits Linear Mixed-Effects Models (`lme4`) linking surprisal to ERP amplitude. Higher surprisal elicits larger negative deflections (`03_surprisal_regression.png`), aligning with predictive coding theory. At the same time, subject slope plots (`04_lmm_subject_slopes.png`) and model diagnostics (`05_lmm_diagnostics.png`) surface individual differences in error encoding that simple averages flatten out.
+- **Reproducibility & Communication:** Fixed-effect and subject-level estimates are exported directly (`lmm_fixed_effects.csv`; `lmm_subject_estimates.csv`) alongside an environment snapshot (`session_info.txt`). Paired with a companion Python script (`cogneuro.py`), web documentation (`index.html`), and a presentation deck (`Cognitive_Neuroscience_MMN_Predictive_Deck.pdf`), the workflow remains straightforward to inspect, rerun, and share.
 
-## 🗺️ Project Files
+<p align="center">✧ ─── ⋆⋅🫧⋅⋆ ─── ✧</p>
 
-```text
-Cognitive-Neuroscience/
-├── 01_generate_data.R                          # Simulates 25 subjects × 200 trials (305,000 rows)
-├── 02_analyze_mmn.R                   # Baseline correction, Grand-Average ERP, paired t-tests
-├── 03_lmm_mmn.R                    # Linear Mixed-Effects Models (lme4 & lmerTest)
-├── data/
-│   └── oddball_predictive_coding.csv
-└── outputs/
-    ├── 01_erp_waveforms.png        # Grand-Average ERP (negative plotted up)
-    ├── 02_difference_wave.png      # Pure MMN (Deviant - Standard)
-    ├── 03_surprisal_regression.png # Surprisal vs. MMN amplitude
-    ├── 04_lmm_subject_slopes.png   # Subject variation vs. population trend
-    ├── 05_lmm_diagnostics.png      # Residuals vs. Fitted & Q-Q Plot
-    ├── lmm_fixed_effects.csv       # Fixed-effect stats table
-    └── lmm_subject_estimates.csv   # Subject-level LMM coefficients
+## 🌸 Pipeline Flow
+
+The master runner (`run_all.R`) executes every R stage sequentially, passing simulated ERP trials cleanly into modeling and reporting artifacts.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"lineColor": "#9E8FB2", "fontFamily": "Inter, Plus Jakarta Sans, sans-serif"}}}%%
+flowchart LR
+    R["🎀 run_all.R<br/>Master Runner"] --> S1["🎧 01_generate_data.R<br/>Simulated Oddball ERP"]
+    S1 --> S2["🌊 02_analyze_mmn.R<br/>Baseline & Difference Wave"]
+    S2 --> S3["📐 03_lmm_mmn.R<br/>LMM Surprisal Modeling"]
+    S2 --> P1["🌸 Waveform & MMN Plots<br/>01–02 PNGs"]
+    S3 --> P2["💜 Surprisal, Slopes & Diagnostics<br/>03–05 PNGs"]
+    S3 --> C1["🫧 Result Tables & Env<br/>2 CSVs + session_info.txt"]
+
+    style R fill:#FFF2CC,stroke:#E6C875,stroke-width:2px,color:#4A4458
+    style S1 fill:#FADADD,stroke:#E8A8B3,stroke-width:2px,color:#4A4458
+    style S2 fill:#E6E0F8,stroke:#BFAFE6,stroke-width:2px,color:#4A4458
+    style S3 fill:#D4ECFC,stroke:#98C8EB,stroke-width:2px,color:#4A4458
+    style P1 fill:#FADADD,stroke:#E8A8B3,stroke-width:1.5px,color:#4A4458
+    style P2 fill:#E6E0F8,stroke:#BFAFE6,stroke-width:1.5px,color:#4A4458
+    style C1 fill:#D8F3E5,stroke:#9AD1B5,stroke-width:1.5px,color:#4A4458
 ```
 
----
+<p align="center">✧ ─── ⋆⋅✨⋅⋆ ─── ✧</p>
 
 ## 📊 Visual Gallery
 
-Click any dropdown below to open the generated plots!
+Click any pastel drawer below to inspect the generated ERP waveforms, regression views, and model diagnostics without leaving the page.
 
-<details>
-<summary><b>📈 1. Grand-Average ERP Waveforms</b></summary>
-<br>
-Shows the average brain response for Standard, Deviant Small, and Deviant Large trials (negative plotted up, classic EEG style).
-<br><br>
-<img src="outputs/01_erp_waveforms.png" alt="Grand-Average ERP Waveforms" width="100%">
+<details open>
+<summary><strong>🌷 Signal &amp; Difference Wave Outputs (<code>01–02</code>)</strong></summary>
+<br/>
+
+| Grand-Average ERP Waveforms | Standard vs. Deviant Difference Wave |
+| :---: | :---: |
+| <img src="./outputs/01_erp_waveforms.png" width="100%" alt="ERP waveforms plot" /> | <img src="./outputs/02_difference_wave.png" width="100%" alt="MMN difference wave plot" /> |
+| <sub><code>outputs/01_erp_waveforms.png</code></sub> | <sub><code>outputs/02_difference_wave.png</code></sub> |
+
 </details>
 
 <details>
-<summary><b>⚡ 2. Difference Waveform (Pure MMN)</b></summary>
-<br>
-Subtracting <code>Standard</code> from <code>Deviant</code> isolates the pure prediction error signal around <code>130–220 ms</code>.
-<br><br>
-<img src="outputs/02_difference_wave.png" alt="Difference Waveform" width="100%">
+<summary><strong>💜 Surprisal, Subject Slopes &amp; Diagnostics (<code>03–05</code>)</strong></summary>
+<br/>
+
+| Surprisal Regression | Subject-Level LMM Slopes | Model Diagnostics |
+| :---: | :---: | :---: |
+| <img src="./outputs/03_surprisal_regression.png" width="100%" alt="Surprisal regression plot" /> | <img src="./outputs/04_lmm_subject_slopes.png" width="100%" alt="LMM subject slopes plot" /> | <img src="./outputs/05_lmm_diagnostics.png" width="100%" alt="LMM diagnostics plot" /> |
+| <sub><code>outputs/03_surprisal_regression.png</code></sub> | <sub><code>outputs/04_lmm_subject_slopes.png</code></sub> | <sub><code>outputs/05_lmm_diagnostics.png</code></sub> |
+
 </details>
 
-<details>
-<summary><b>📉 3. Surprisal vs. MMN Amplitude</b></summary>
-<br>
-Higher surprisal (rarer sound) leads to a bigger negative MMN deflection.
-<br><br>
-<img src="outputs/03_surprisal_regression.png" alt="Surprisal Regression" width="100%">
-</details>
-
-<details>
-<summary><b>👥 4. LMM: Individual Subject Slopes</b></summary>
-<br>
-Every participant has their own baseline and sensitivity, modeled with <code>lme4</code>.
-<br><br>
-<img src="outputs/04_lmm_subject_slopes.png" alt="LMM Subject Slopes" width="100%">
-</details>
-
-<details>
-<summary><b>🔍 5. LMM Diagnostics</b></summary>
-<br>
-Quick check of the model residuals (Residuals vs. Fitted & Normal Q-Q Plot).
-<br><br>
-<img src="outputs/05_lmm_diagnostics.png" alt="LMM Diagnostics" width="100%">
-</details>
-
----
+<p align="center">✧ ─── ⋆⋅🎀⋅⋆ ─── ✧</p>
 
 ## 🚀 Quick Start
 
-Want to try it on your own laptop? Just check off the steps as you go:
+Clone the repository and run the full R pipeline from one command:
 
-- [ ] **1. Clone this repo**
-  ```bash
-  git clone https://github.com/lutviabdullah/Cognitive-Neuroscience.git
-  cd Cognitive-Neuroscience
-  ```
-- [ ] **2. Install the R packages**
-  ```bash
-  Rscript -e 'install.packages(c("dplyr", "tidyr", "ggplot2", "lme4", "lmerTest"), repos = "https://cloud.r-project.org")'
-  ```
-- [ ] **3. Run the 3 scripts in order**
-  ```bash
-  Rscript 01_generate_data.R          # generates oddball_predictive_coding.csv
-  Rscript 02_analyze_mmn.R   # ERP averaging, t-tests & plots 1-3
-  Rscript 03_lmm_mmn.R    # LMM, diagnostics & plots 4-5
-  ```
+```bash
+git clone [https://github.com/lutviabdullah/cognitive-neuroscience.git](https://github.com/lutviabdullah/cognitive-neuroscience.git)
+cd cognitive-neuroscience
+```
 
-<details>
-<summary><b>💡 Want to swap in real EEG data (like ERP CORE)?</b></summary>
-<br>
-Open <code>03_lmm_mmn.R</code> and update the 6 config lines right at the top (<code>DATA_PATH</code>, <code>BASE_START</code>, <code>BASE_END</code>, <code>MMN_START</code>, <code>MMN_END</code>, and <code>DO_BASELINE</code>), then run <code>Rscript 03_lmm_mmn.R</code> again!
-</details>
+```r
+# Run all three stages (data generation, ERP analysis, and LMM modeling)
+source("run_all.R")
+```
 
----
+To run from Terminal instead of RStudio, or to explore the companion Python script:
 
-## 🧪 Quick Brain Quiz
+```bash
+Rscript run_all.R
+python3 cogneuro.py
+```
 
-Click each question to see the answer:
+Check `outputs/session_info.txt` for the exact R version and loaded package snapshot used during execution.
+
+<p align="center">✧ ─── ⋆⋅🌷⋅⋆ ─── ✧</p>
+
+## 📁 Repository Map
 
 <details>
-<summary><b>Q1: Why do we plot negative values UP in ERP graphs?</b></summary>
-<br>
-It's a classic EEG tradition! Early neuroscientists wired their amplifiers so negative voltage pointed upward, and the habit stuck around in cognitive neuroscience papers today.
+<summary><strong>🪄 Expand full directory tree (24 entries)</strong></summary>
+
+```text
+cognitive-neuroscience/
+├── .gitattributes
+├── .gitignore
+├── README.md
+├── run_all.R                                   # Single-command master runner
+├── 01_generate_data.R                          # Simulated oddball ERP generation
+├── 02_analyze_mmn.R                            # Baseline correction & ERP plots
+├── 03_lmm_mmn.R                                # Linear Mixed-Effects Modeling (lme4)
+├── cogneuro.py                                 # Companion Python analysis script
+├── cogsci.ipynb                                # Placeholder notebook (currently empty)
+├── index.html                                  # Standalone web documentation view
+├── Cognitive_Neuroscience_MMN_Predictive_Deck.pdf  # Presentation slide deck
+├── lmm_neuroscience_analysis.png               # Hero summary visualization
+├── data/
+│   └── .gitkeep                                # Placeholder for generated data files
+└── outputs/
+    ├── 01_erp_waveforms.png                    # ERP waveform comparison
+    ├── 02_difference_wave.png                  # MMN difference wave
+    ├── 03_surprisal_regression.png             # Surprisal vs. amplitude fit
+    ├── 04_lmm_subject_slopes.png               # Individual subject slopes
+    ├── 05_lmm_diagnostics.png                  # Residual & model diagnostics
+    ├── lmm_fixed_effects.csv                   # Exported fixed-effect estimates
+    ├── lmm_subject_estimates.csv               # Exported subject-level estimates
+    └── session_info.txt                        # Reproducibility environment snapshot
+```
+
 </details>
 
-<details>
-<summary><b>Q2: Why use LMM instead of a regular <code>lm()</code>?</b></summary>
-<br>
-Because each participant does 200 trials! Those trials aren't independent, so LMM accounts for individual differences (random intercepts & slopes) while keeping the stats clean even if trial counts are unbalanced.
-</details>
+<p align="center">✧ ─── ⋆⋅💜⋅⋆ ─── ✧</p>
 
-<details>
-<summary><b>Q3: What happens when a sound is rarer (higher surprisal)?</b></summary>
-<br>
-The brain gets more surprised, so the prediction error—and the negative MMN peak—gets bigger.
-</details>
+## 📚 Companion Materials
 
----
+| Resource | File | Purpose |
+| :--- | :--- | :--- |
+| **Slide Deck** | [`Cognitive_Neuroscience_MMN_Predictive_Deck.pdf`](./Cognitive_Neuroscience_MMN_Predictive_Deck.pdf) | Concise presentation walkthrough of MMN theory, pipeline design, and findings |
+| **Web View** | [`index.html`](./index.html) | Browser-ready documentation page for reviewing the project visually |
+| **Python Script** | [`cogneuro.py`](./cogneuro.py) | Companion Python implementation alongside the primary R workflow |
+| **CSV Estimates** | [`lmm_fixed_effects.csv`](./outputs/lmm_fixed_effects.csv) · [`lmm_subject_estimates.csv`](./outputs/lmm_subject_estimates.csv) | Ready-to-inspect model coefficient exports |
 
-Made with R by [**lutviabdullah**](https://github.com/lutviabdullah) — feel free to give it a ⭐ if you found it useful!
+<br/>
+
+<div align="center">
+  <sub><strong>Built with care by Lutvi Abdullah</strong> · Where computational neuroscience meets reproducible data storytelling 🌱</sub>
+</div>
+
+<!-- 🌸 Soft Pastel Wave Footer -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:D8F3E5,50:E6E0F8,100:FADADD&height=110&section=footer" width="100%" alt="Pastel wave footer" />
